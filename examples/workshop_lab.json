@@ -1,0 +1,288 @@
+{
+  "title": "Repair workshop staffing",
+  "classification": "hypothetical",
+  "alternatives": [
+    "Adjust crew hours",
+    "Book relief shifts"
+  ],
+  "plan": {
+    "identifier": "workshop_staffing",
+    "origin": "user_provided",
+    "original": {
+      "decision": "Schedule one repair shift.",
+      "facts": [
+        {
+          "identifier": "crew_hours",
+          "description": "crew hours",
+          "value": 6,
+          "unit": "hours",
+          "source": "Hypothetical staffing exercise"
+        },
+        {
+          "identifier": "relief_hours",
+          "description": "relief hours",
+          "value": 1,
+          "unit": "hours",
+          "source": "Hypothetical staffing exercise"
+        },
+        {
+          "identifier": "workload",
+          "description": "workload",
+          "value": 7,
+          "unit": "hours",
+          "source": "Hypothetical staffing exercise"
+        },
+        {
+          "identifier": "crew_rate",
+          "description": "crew rate",
+          "value": 100,
+          "unit": "INR/hours",
+          "source": "Hypothetical staffing exercise"
+        },
+        {
+          "identifier": "relief_rate",
+          "description": "relief rate",
+          "value": 150,
+          "unit": "INR/hours",
+          "source": "Hypothetical staffing exercise"
+        }
+      ]
+    },
+    "roles": [
+      {
+        "variable": "crew_hours",
+        "role": "controlled"
+      },
+      {
+        "variable": "relief_hours",
+        "role": "controlled"
+      },
+      {
+        "variable": "workload",
+        "role": "environmental"
+      },
+      {
+        "variable": "crew_rate",
+        "role": "fixed"
+      },
+      {
+        "variable": "relief_rate",
+        "role": "fixed"
+      }
+    ],
+    "objectives": [
+      "Cover workshop demand within labour budget"
+    ],
+    "constraints": [
+      "At most twelve staff hours"
+    ],
+    "models": [
+      {
+        "unit": "hours",
+        "model": {
+          "identifier": "coverage_model",
+          "version": "1",
+          "output_metric": "coverage",
+          "expression": {
+            "kind": "binary",
+            "operator": "-",
+            "left": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "identifier": "crew_hours"
+              },
+              "right": {
+                "kind": "variable",
+                "identifier": "relief_hours"
+              }
+            },
+            "right": {
+              "kind": "variable",
+              "identifier": "workload"
+            }
+          }
+        }
+      },
+      {
+        "unit": "INR",
+        "model": {
+          "identifier": "payroll_model",
+          "version": "1",
+          "output_metric": "payroll",
+          "expression": {
+            "kind": "binary",
+            "operator": "+",
+            "left": {
+              "kind": "binary",
+              "operator": "*",
+              "left": {
+                "kind": "variable",
+                "identifier": "crew_hours"
+              },
+              "right": {
+                "kind": "variable",
+                "identifier": "crew_rate"
+              }
+            },
+            "right": {
+              "kind": "binary",
+              "operator": "*",
+              "left": {
+                "kind": "variable",
+                "identifier": "relief_hours"
+              },
+              "right": {
+                "kind": "variable",
+                "identifier": "relief_rate"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "identifier": "coverage_limit",
+        "target_metric": "coverage",
+        "operator": ">=",
+        "threshold": 0,
+        "unit": "hours",
+        "statement": "coverage >= 0",
+        "scenario_scope": "all",
+        "origin": "user_provided",
+        "evidence_refs": [
+          "Hypothetical shift plan"
+        ]
+      },
+      {
+        "identifier": "payroll_limit",
+        "target_metric": "payroll",
+        "operator": "<=",
+        "threshold": 1100,
+        "unit": "INR",
+        "statement": "payroll <= 1100",
+        "scenario_scope": "all",
+        "origin": "user_provided",
+        "evidence_refs": [
+          "Hypothetical shift plan"
+        ]
+      }
+    ],
+    "assumptions": [],
+    "gaps": [],
+    "bounds": [
+      {
+        "identifier": "crew_hours_range",
+        "variable": "crew_hours",
+        "bounds": {
+          "lower": 5,
+          "upper": 9
+        },
+        "evidence_status": "unverified_assumption"
+      },
+      {
+        "identifier": "relief_hours_range",
+        "variable": "relief_hours",
+        "bounds": {
+          "lower": 0,
+          "upper": 4
+        },
+        "evidence_status": "unverified_assumption"
+      }
+    ]
+  },
+  "search": {
+    "identifier": "workloads",
+    "axes": [
+      {
+        "variable": "workload",
+        "unit": "hours",
+        "lower": 5,
+        "baseline": 7,
+        "upper": 13,
+        "step": 1,
+        "direction": "both",
+        "domain": "integer"
+      }
+    ],
+    "rationale": "Hypothetical workload range",
+    "constraints": [],
+    "budget": {
+      "variables": 1,
+      "evaluations": 9,
+      "iterations": 500,
+      "grid_levels": 9,
+      "refinement_depth": 4,
+      "retain": 4,
+      "timeout_ms": 30000,
+      "memory_points": 9
+    },
+    "seed": 43
+  },
+  "mutation": {
+    "identifier": "staffing",
+    "controls": [
+      {
+        "source": "plan",
+        "variable": "crew_hours",
+        "unit": "hours",
+        "lower": 5,
+        "baseline": 6,
+        "upper": 9,
+        "step": 0.5,
+        "direction": "both",
+        "domain": "continuous"
+      },
+      {
+        "source": "plan",
+        "variable": "relief_hours",
+        "unit": "hours",
+        "lower": 0,
+        "baseline": 1,
+        "upper": 4,
+        "step": 1,
+        "direction": "both",
+        "domain": "integer",
+        "policies": {
+          "None": 0,
+          "Standard": 1,
+          "Extended": 3,
+          "Full": 4
+        }
+      }
+    ],
+    "implementation": [
+      {
+        "spec": {
+          "unit": "hours",
+          "model": {
+            "identifier": "staff_hours_model",
+            "version": "1",
+            "output_metric": "staff_hours",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "identifier": "crew_hours"
+              },
+              "right": {
+                "kind": "variable",
+                "identifier": "relief_hours"
+              }
+            }
+          }
+        },
+        "operator": "<=",
+        "threshold": 12
+      }
+    ],
+    "cost": null,
+    "limitations": "No productivity response or implementation costs modelled.",
+    "candidates": 20,
+    "evaluations": 189,
+    "ranking": "failures"
+  }
+}

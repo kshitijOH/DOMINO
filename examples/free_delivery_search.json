@@ -1,0 +1,19 @@
+{
+  "identifier": "free_delivery_stress_v1",
+  "evidence": "hypothetical_fixture",
+  "rationale": "Hypothetical sensitivity exercise. Keep monthly volume fixed within each evaluation but permit different volumes across stress points. The sales envelope is hypothetical.",
+  "axes": [
+    {"variable":"aov", "unit":"INR/orders", "domain":"continuous", "direction":"decrease", "lower":900, "baseline":1000, "upper":1000, "step":0.01},
+    {"variable":"delivery_cost", "unit":"INR/orders", "domain":"continuous", "direction":"increase", "lower":60, "baseline":60, "upper":80, "step":0.01},
+    {"variable":"orders", "unit":"orders", "domain":"integer", "direction":"both", "lower":12000, "baseline":14000, "upper":18000, "step":1},
+    {"variable":"margin", "unit":"fraction", "domain":"continuous", "direction":"fixed", "lower":0.25, "baseline":0.25, "upper":0.25, "step":0.01}
+  ],
+  "constraints": [{
+    "spec":{"unit":"INR","model":{"identifier":"sales_envelope","version":"1","output_metric":"gross_sales",
+      "expression":{"kind":"binary","operator":"*","left":{"kind":"variable","identifier":"orders"},"right":{"kind":"variable","identifier":"aov"}}}},
+    "operator":"<=", "threshold":17000000
+  }],
+  "budget":{"variables":4,"evaluations":384,"iterations":2048,"grid_levels":5,"refinement_depth":16,"retain":8,"timeout_ms":30000,"memory_points":768},
+  "seed":4105,
+  "ranking":"interaction"
+}

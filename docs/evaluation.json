@@ -1,0 +1,1530 @@
+{
+  "cases": {
+    "delivery": {
+      "baseline": {
+        "status": "PASS",
+        "tests": {
+          "contribution_limit": {
+            "actual": "2660000.00",
+            "error": null,
+            "margin": "160000.00",
+            "status": "PASS",
+            "violation": "0"
+          },
+          "delivery_expenditure_limit": {
+            "actual": "840000.00",
+            "error": null,
+            "margin": "160000.00",
+            "status": "PASS",
+            "violation": "0"
+          },
+          "orders_limit": {
+            "actual": "14000.0",
+            "error": null,
+            "margin": "1000.0",
+            "status": "PASS",
+            "violation": "0"
+          }
+        }
+      },
+      "facts": {
+        "aov": "1000.0",
+        "current_orders": "10000.0",
+        "delivery_cost": "60.0",
+        "existing_fee": "60.0",
+        "margin": "0.25",
+        "orders": "14000.0",
+        "subsidy_fraction": "1.0"
+      },
+      "interaction": {
+        "actuals": {
+          "contribution_limit": "2499991.66",
+          "delivery_expenditure_limit": "800040.00",
+          "orders_limit": "13334.0"
+        },
+        "assignments": {
+          "aov": "989.96",
+          "delivery_cost": "60.00",
+          "margin": "0.25",
+          "orders": "13334.0"
+        },
+        "distance": "0.2114",
+        "identifier": "0689424e0f78955d39221281b0c77b355d637bba93e8d5ef9c5e35572570ca2e",
+        "point": [
+          8996,
+          0,
+          1334,
+          0
+        ],
+        "strategy": "refinement",
+        "violations": {
+          "contribution_limit": "8.34"
+        }
+      },
+      "limitations": "Hypothetical shared environments without a demand-response model. Customer pays the residual carrier cost. Implementation cost and operational feasibility are unknown.",
+      "matched": {
+        "oat": {
+          "counts": {
+            "FAIL": 210,
+            "PASS": 174
+          },
+          "evaluated": 384,
+          "failed_tests": 271,
+          "violations": {
+            "contribution_limit": 178,
+            "delivery_expenditure_limit": 61,
+            "orders_limit": 32
+          }
+        },
+        "search": {
+          "counts": {
+            "FAIL": 271,
+            "PASS": 113
+          },
+          "evaluated": 384,
+          "failed_tests": 381,
+          "violations": {
+            "contribution_limit": 183,
+            "delivery_expenditure_limit": 109,
+            "orders_limit": 89
+          }
+        }
+      },
+      "models": {
+        "business_delivery_cost": "(delivery_cost * subsidy_fraction)",
+        "business_delivery_expenditure": "(orders * business_delivery_cost)",
+        "contribution": "(orders * ((aov * margin) - business_delivery_cost))",
+        "delivery_expenditure": "(orders * delivery_cost)"
+      },
+      "oat": {
+        "attempts": 400,
+        "boundaries": [
+          {
+            "adjacent_ticks": false,
+            "failing": "953.90",
+            "passing": "954.68",
+            "requirement": "contribution_limit",
+            "variable": "aov"
+          },
+          {
+            "adjacent_ticks": false,
+            "failing": "71.56",
+            "passing": "71.40",
+            "requirement": "contribution_limit",
+            "variable": "delivery_cost"
+          },
+          {
+            "adjacent_ticks": false,
+            "failing": "71.56",
+            "passing": "71.40",
+            "requirement": "delivery_expenditure_limit",
+            "variable": "delivery_cost"
+          },
+          {
+            "adjacent_ticks": false,
+            "failing": "13156.0",
+            "passing": "13187.0",
+            "requirement": "contribution_limit",
+            "variable": "orders"
+          },
+          {
+            "adjacent_ticks": false,
+            "failing": "15062.0",
+            "passing": "15000.0",
+            "requirement": "orders_limit",
+            "variable": "orders"
+          },
+          {
+            "adjacent_ticks": false,
+            "failing": "16687.0",
+            "passing": "16625.0",
+            "requirement": "delivery_expenditure_limit",
+            "variable": "orders"
+          }
+        ],
+        "counterexamples": 210,
+        "counts": {
+          "FAIL": 210,
+          "PASS": 174
+        },
+        "counts_all": {
+          "FAIL": 210,
+          "INCOMPLETE": 0,
+          "INVALID": 0,
+          "PASS": 174
+        },
+        "duplicates": 0,
+        "evaluated": 384,
+        "failed_tests": 271,
+        "infeasible": 16,
+        "interactions": 0,
+        "strategies": [
+          "baseline",
+          "single"
+        ],
+        "termination": "evaluation_budget",
+        "violations": {
+          "contribution_limit": 178,
+          "delivery_expenditure_limit": 61,
+          "orders_limit": 32
+        },
+        "worst": {
+          "contribution_limit": "220000.00",
+          "delivery_expenditure_limit": "120000.00",
+          "orders_limit": "2000.0"
+        }
+      },
+      "objectives": [
+        "Maintain monthly contribution"
+      ],
+      "paired": {
+        "consumed": 2688,
+        "generated": 6,
+        "ranked": [
+          {
+            "changes": {
+              "subsidy_fraction": "0.50"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 114,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 270
+            },
+            "introduced": 0,
+            "remaining": 114,
+            "repaired": 157,
+            "worst": {
+              "contribution_limit": "280000.00",
+              "delivery_expenditure_limit": "0",
+              "orders_limit": "3000.0"
+            }
+          },
+          {
+            "changes": {
+              "subsidy_fraction": "0.55"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 122,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 262
+            },
+            "introduced": 0,
+            "remaining": 122,
+            "repaired": 149,
+            "worst": {
+              "contribution_limit": "328000.00",
+              "delivery_expenditure_limit": "0",
+              "orders_limit": "3000.0"
+            }
+          },
+          {
+            "changes": {
+              "subsidy_fraction": "0.60"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 132,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 252
+            },
+            "introduced": 0,
+            "remaining": 132,
+            "repaired": 139,
+            "worst": {
+              "contribution_limit": "376000.00",
+              "delivery_expenditure_limit": "0",
+              "orders_limit": "3000.0"
+            }
+          },
+          {
+            "changes": {
+              "subsidy_fraction": "0.70"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 148,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 236
+            },
+            "introduced": 0,
+            "remaining": 148,
+            "repaired": 123,
+            "worst": {
+              "contribution_limit": "472000.00",
+              "delivery_expenditure_limit": "8000.00",
+              "orders_limit": "3000.0"
+            }
+          },
+          {
+            "changes": {
+              "subsidy_fraction": "0.90"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 204,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 180
+            },
+            "introduced": 0,
+            "remaining": 204,
+            "repaired": 67,
+            "worst": {
+              "contribution_limit": "664000.00",
+              "delivery_expenditure_limit": "296000.00",
+              "orders_limit": "3000.0"
+            }
+          },
+          {
+            "changes": {
+              "subsidy_fraction": "0.95"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 220,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 164
+            },
+            "introduced": 0,
+            "remaining": 220,
+            "repaired": 51,
+            "worst": {
+              "contribution_limit": "712000.00",
+              "delivery_expenditure_limit": "368000.00",
+              "orders_limit": "3000.0"
+            }
+          }
+        ],
+        "rejected": 0,
+        "termination": "candidate_budget"
+      },
+      "replay": {
+        "actuals": {
+          "contribution_limit": "2499830.00",
+          "delivery_expenditure_limit": "789420.00",
+          "orders_limit": "13157.0"
+        },
+        "assignments": {
+          "aov": "1000.00",
+          "delivery_cost": "60.00",
+          "margin": "0.25",
+          "orders": "13157.0"
+        },
+        "distance": "0.1405",
+        "identifier": "31eec327e665bc0a11db8d7df50c220e21fe49d29f9c91c6f838426911cc122d",
+        "point": [
+          10000,
+          0,
+          1157,
+          0
+        ],
+        "strategy": "transition",
+        "violations": {
+          "contribution_limit": "170.00"
+        }
+      },
+      "replay_evaluations": 2,
+      "requirements": {
+        "contribution_limit": [
+          "contribution",
+          ">=",
+          2500000.0,
+          "INR"
+        ],
+        "delivery_expenditure_limit": [
+          "business_delivery_expenditure",
+          "<=",
+          1000000.0,
+          "INR"
+        ],
+        "orders_limit": [
+          "orders",
+          "<=",
+          15000.0,
+          "orders"
+        ]
+      },
+      "search": {
+        "attempts": 556,
+        "boundaries": [
+          {
+            "adjacent_ticks": true,
+            "failing": "954.28",
+            "passing": "954.29",
+            "requirement": "contribution_limit",
+            "variable": "aov"
+          },
+          {
+            "adjacent_ticks": true,
+            "failing": "71.43",
+            "passing": "71.42",
+            "requirement": "contribution_limit",
+            "variable": "delivery_cost"
+          },
+          {
+            "adjacent_ticks": true,
+            "failing": "71.43",
+            "passing": "71.42",
+            "requirement": "delivery_expenditure_limit",
+            "variable": "delivery_cost"
+          },
+          {
+            "adjacent_ticks": true,
+            "failing": "13157.0",
+            "passing": "13158.0",
+            "requirement": "contribution_limit",
+            "variable": "orders"
+          },
+          {
+            "adjacent_ticks": true,
+            "failing": "15001.0",
+            "passing": "15000.0",
+            "requirement": "orders_limit",
+            "variable": "orders"
+          }
+        ],
+        "counterexamples": 271,
+        "counts": {
+          "FAIL": 271,
+          "PASS": 113
+        },
+        "counts_all": {
+          "FAIL": 271,
+          "INCOMPLETE": 0,
+          "INVALID": 0,
+          "PASS": 113
+        },
+        "duplicates": 155,
+        "evaluated": 384,
+        "failed_tests": 381,
+        "infeasible": 17,
+        "interactions": 18,
+        "strategies": [
+          "baseline",
+          "boundary",
+          "single",
+          "corner",
+          "compound",
+          "isolation",
+          "grid",
+          "random",
+          "transition",
+          "refinement"
+        ],
+        "termination": "evaluation_budget",
+        "violations": {
+          "contribution_limit": 183,
+          "delivery_expenditure_limit": 109,
+          "orders_limit": 89
+        },
+        "worst": {
+          "contribution_limit": "760000.00",
+          "delivery_expenditure_limit": "440000.00",
+          "orders_limit": "3000.0"
+        }
+      },
+      "specification": {
+        "additional": null,
+        "candidates": 6,
+        "controls": [
+          {
+            "baseline": 1.0,
+            "direction": "decrease",
+            "domain": "continuous",
+            "lower": 0.5,
+            "policies": {},
+            "step": 0.05,
+            "unit": "fraction",
+            "upper": 1.0,
+            "variable": "subsidy_fraction"
+          }
+        ],
+        "cost": null,
+        "evaluations": 2688,
+        "evidence": "hypothetical_fixture",
+        "identifier": "subsidy_experiment",
+        "implementation": [],
+        "limitations": "Hypothetical shared environments without a demand-response model. Customer pays the residual carrier cost. Implementation cost and operational feasibility are unknown.",
+        "ranking": "failures",
+        "requirement": null,
+        "stress": {
+          "algorithm": "bounded-v1",
+          "axes": [
+            {
+              "baseline": 1000.0,
+              "direction": "decrease",
+              "domain": "continuous",
+              "lower": 900.0,
+              "step": 0.01,
+              "unit": "INR/orders",
+              "upper": 1000.0,
+              "variable": "aov"
+            },
+            {
+              "baseline": 60.0,
+              "direction": "increase",
+              "domain": "continuous",
+              "lower": 60.0,
+              "step": 0.01,
+              "unit": "INR/orders",
+              "upper": 80.0,
+              "variable": "delivery_cost"
+            },
+            {
+              "baseline": 14000.0,
+              "direction": "both",
+              "domain": "integer",
+              "lower": 12000.0,
+              "step": 1.0,
+              "unit": "orders",
+              "upper": 18000.0,
+              "variable": "orders"
+            },
+            {
+              "baseline": 0.25,
+              "direction": "fixed",
+              "domain": "continuous",
+              "lower": 0.25,
+              "step": 0.01,
+              "unit": "fraction",
+              "upper": 0.25,
+              "variable": "margin"
+            }
+          ],
+          "budget": {
+            "evaluations": 384,
+            "grid_levels": 5,
+            "iterations": 2048,
+            "memory_points": 768,
+            "refinement_depth": 16,
+            "retain": 8,
+            "timeout_ms": 30000,
+            "variables": 4
+          },
+          "constraints": [
+            {
+              "operator": "<=",
+              "spec": {
+                "model": {
+                  "expression": {
+                    "kind": "binary",
+                    "left": {
+                      "identifier": "orders",
+                      "kind": "variable"
+                    },
+                    "operator": "*",
+                    "right": {
+                      "identifier": "aov",
+                      "kind": "variable"
+                    }
+                  },
+                  "identifier": "sales_envelope",
+                  "output_metric": "gross_sales",
+                  "version": "1"
+                },
+                "unit": "INR"
+              },
+              "threshold": 17000000.0
+            }
+          ],
+          "evidence": "hypothetical_fixture",
+          "identifier": "subsidy_stress",
+          "plan_ref": "cedbb9491e29e6623b79f70b77a5ff62e887a99859750d4729bffc562831de90",
+          "ranking": "interaction",
+          "rationale": "Hypothetical sensitivity exercise. Keep monthly volume fixed within each evaluation but permit different volumes across stress points. The sales envelope is hypothetical.",
+          "scenario_ref": "6578eb5f381c76f3a603b1ac3c11b5379b9a5104efd1c082eb96de17ba4fca9f",
+          "seed": 4105,
+          "selected_requirement": null
+        },
+        "version": "cedbb9491e29e6623b79f70b77a5ff62e887a99859750d4729bffc562831de90"
+      }
+    },
+    "inventory": {
+      "baseline": {
+        "status": "PASS",
+        "tests": {
+          "budget": {
+            "actual": "2000.00",
+            "error": null,
+            "margin": "2000.00",
+            "status": "PASS",
+            "violation": "0"
+          },
+          "stock": {
+            "actual": "2.00",
+            "error": null,
+            "margin": "2.00",
+            "status": "PASS",
+            "violation": "0"
+          }
+        }
+      },
+      "facts": {
+        "demand": "38.0",
+        "pack": "10.0",
+        "policy_code": "4.0",
+        "price": "500.0"
+      },
+      "interaction": null,
+      "limitations": "No lead time, carry-over, spoilage or demand response. Implementation cost unknown.",
+      "matched": {
+        "oat": {
+          "counts": {
+            "FAIL": 25,
+            "PASS": 10
+          },
+          "evaluated": 35,
+          "failed_tests": 25,
+          "violations": {
+            "stock": 25
+          }
+        },
+        "search": {
+          "counts": {
+            "FAIL": 19,
+            "PASS": 16
+          },
+          "evaluated": 35,
+          "failed_tests": 19,
+          "violations": {
+            "stock": 19
+          }
+        }
+      },
+      "models": {
+        "spend": "(policy_code * price)",
+        "surplus": "((policy_code * pack) - demand)"
+      },
+      "oat": {
+        "attempts": 35,
+        "boundaries": [
+          {
+            "adjacent_ticks": true,
+            "failing": "42.0",
+            "passing": "40.0",
+            "requirement": "stock",
+            "variable": "demand"
+          }
+        ],
+        "counterexamples": 25,
+        "counts": {
+          "FAIL": 25,
+          "PASS": 10
+        },
+        "counts_all": {
+          "FAIL": 25,
+          "INCOMPLETE": 0,
+          "INVALID": 0,
+          "PASS": 10
+        },
+        "duplicates": 0,
+        "evaluated": 35,
+        "failed_tests": 25,
+        "infeasible": 0,
+        "interactions": 0,
+        "strategies": [
+          "baseline",
+          "single"
+        ],
+        "termination": "slices_exhausted",
+        "violations": {
+          "stock": 25
+        },
+        "worst": {
+          "stock": "50.00"
+        }
+      },
+      "objectives": [
+        "Cover weekly demand within the purchasing budget"
+      ],
+      "paired": {
+        "consumed": 384,
+        "generated": 3,
+        "ranked": [
+          {
+            "changes": {
+              "policy_code": "6.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 32,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 64
+            },
+            "introduced": 0,
+            "remaining": 32,
+            "repaired": 36,
+            "worst": {
+              "budget": "0",
+              "stock": "30.00"
+            }
+          },
+          {
+            "changes": {
+              "policy_code": "8.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 47,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 49
+            },
+            "introduced": 11,
+            "remaining": 36,
+            "repaired": 32,
+            "worst": {
+              "budget": "400.00",
+              "stock": "10.00"
+            }
+          },
+          {
+            "changes": {
+              "policy_code": "10.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 96,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 0
+            },
+            "introduced": 28,
+            "remaining": 68,
+            "repaired": 0,
+            "worst": {
+              "budget": "1500.00",
+              "stock": "0"
+            }
+          }
+        ],
+        "rejected": 0,
+        "termination": "candidate_budget"
+      },
+      "replay": {
+        "actuals": {
+          "budget": "2000.00",
+          "stock": "-2.00"
+        },
+        "assignments": {
+          "demand": "42.0",
+          "price": "500.0"
+        },
+        "distance": "0.066666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "identifier": "d2fd2aa72c687f7949b806b3b7730d8d2a66c244b16d19619f1abaf704a37ace",
+        "point": [
+          6,
+          2
+        ],
+        "strategy": "transition",
+        "violations": {
+          "stock": "2.00"
+        }
+      },
+      "replay_evaluations": 2,
+      "requirements": {
+        "budget": [
+          "spend",
+          "<=",
+          4000.0,
+          "INR"
+        ],
+        "stock": [
+          "surplus",
+          ">=",
+          0.0,
+          "units"
+        ]
+      },
+      "search": {
+        "attempts": 272,
+        "boundaries": [
+          {
+            "adjacent_ticks": true,
+            "failing": "42.0",
+            "passing": "40.0",
+            "requirement": "stock",
+            "variable": "demand"
+          }
+        ],
+        "counterexamples": 68,
+        "counts": {
+          "FAIL": 68,
+          "PASS": 28
+        },
+        "counts_all": {
+          "FAIL": 68,
+          "INCOMPLETE": 0,
+          "INVALID": 0,
+          "PASS": 28
+        },
+        "duplicates": 176,
+        "evaluated": 96,
+        "failed_tests": 68,
+        "infeasible": 0,
+        "interactions": 0,
+        "strategies": [
+          "baseline",
+          "boundary",
+          "single",
+          "corner",
+          "compound",
+          "isolation",
+          "grid",
+          "random",
+          "transition",
+          "refinement"
+        ],
+        "termination": "evaluation_budget",
+        "violations": {
+          "stock": 68
+        },
+        "worst": {
+          "stock": "50.00"
+        }
+      },
+      "specification": {
+        "additional": null,
+        "candidates": 3,
+        "controls": [
+          {
+            "baseline": 4.0,
+            "direction": "increase",
+            "domain": "integer",
+            "lower": 4.0,
+            "policies": {
+              "Eight": 2,
+              "Four": 0,
+              "Six": 1,
+              "Ten": 3
+            },
+            "step": 2.0,
+            "unit": "ratio",
+            "upper": 10.0,
+            "variable": "policy_code"
+          }
+        ],
+        "cost": null,
+        "evaluations": 384,
+        "evidence": "hypothetical_search",
+        "identifier": "replenish",
+        "implementation": [],
+        "limitations": "No lead time, carry-over, spoilage or demand response. Implementation cost unknown.",
+        "ranking": "failures",
+        "requirement": null,
+        "stress": {
+          "algorithm": "bounded-v1",
+          "axes": [
+            {
+              "baseline": 38.0,
+              "direction": "both",
+              "domain": "integer",
+              "lower": 30.0,
+              "step": 2.0,
+              "unit": "units",
+              "upper": 90.0,
+              "variable": "demand"
+            },
+            {
+              "baseline": 500.0,
+              "direction": "both",
+              "domain": "integer",
+              "lower": 450.0,
+              "step": 25.0,
+              "unit": "INR",
+              "upper": 550.0,
+              "variable": "price"
+            }
+          ],
+          "budget": {
+            "evaluations": 96,
+            "grid_levels": 5,
+            "iterations": 2000,
+            "memory_points": 96,
+            "refinement_depth": 5,
+            "retain": 4,
+            "timeout_ms": 30000,
+            "variables": 2
+          },
+          "constraints": [],
+          "evidence": "user_provided",
+          "identifier": "retail_stress",
+          "plan_ref": "0617a08b07d6a1005495c39f71f51edaf62b37ea56b51ca2eca2a356230185f2",
+          "ranking": "distance",
+          "rationale": "Hypothetical weekly demand and wholesale price stress",
+          "scenario_ref": "3d133a1fa89d7cbf5a499ad7f97d208310d8b1533c626ad2711b8583ef0bbaa7",
+          "seed": 17,
+          "selected_requirement": null
+        },
+        "version": "0617a08b07d6a1005495c39f71f51edaf62b37ea56b51ca2eca2a356230185f2"
+      }
+    },
+    "workshop": {
+      "baseline": {
+        "status": "PASS",
+        "tests": {
+          "coverage_limit": {
+            "actual": "0",
+            "error": null,
+            "margin": "0",
+            "status": "PASS",
+            "violation": "0"
+          },
+          "payroll_limit": {
+            "actual": "750.00",
+            "error": null,
+            "margin": "350.00",
+            "status": "PASS",
+            "violation": "0"
+          }
+        }
+      },
+      "facts": {
+        "crew_hours": "6.0",
+        "crew_rate": "100.0",
+        "relief_hours": "1.0",
+        "relief_rate": "150.0",
+        "workload": "7.0"
+      },
+      "interaction": null,
+      "limitations": "No productivity response or implementation costs modelled.",
+      "matched": {
+        "oat": {
+          "counts": {
+            "FAIL": 6,
+            "PASS": 3
+          },
+          "evaluated": 9,
+          "failed_tests": 6,
+          "violations": {
+            "coverage_limit": 6
+          }
+        },
+        "search": {
+          "counts": {
+            "FAIL": 6,
+            "PASS": 3
+          },
+          "evaluated": 9,
+          "failed_tests": 6,
+          "violations": {
+            "coverage_limit": 6
+          }
+        }
+      },
+      "models": {
+        "coverage": "((crew_hours + relief_hours) - workload)",
+        "payroll": "((crew_hours * crew_rate) + (relief_hours * relief_rate))"
+      },
+      "oat": {
+        "attempts": 9,
+        "boundaries": [
+          {
+            "adjacent_ticks": true,
+            "failing": "8.0",
+            "passing": "7.0",
+            "requirement": "coverage_limit",
+            "variable": "workload"
+          }
+        ],
+        "counterexamples": 6,
+        "counts": {
+          "FAIL": 6,
+          "PASS": 3
+        },
+        "counts_all": {
+          "FAIL": 6,
+          "INCOMPLETE": 0,
+          "INVALID": 0,
+          "PASS": 3
+        },
+        "duplicates": 0,
+        "evaluated": 9,
+        "failed_tests": 6,
+        "infeasible": 0,
+        "interactions": 0,
+        "strategies": [
+          "baseline",
+          "single"
+        ],
+        "termination": "slices_exhausted",
+        "violations": {
+          "coverage_limit": 6
+        },
+        "worst": {
+          "coverage_limit": "6.0"
+        }
+      },
+      "objectives": [
+        "Cover workshop demand within labour budget"
+      ],
+      "paired": {
+        "consumed": 180,
+        "generated": 20,
+        "ranked": [
+          {
+            "changes": {
+              "crew_hours": "9.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 3,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 6
+            },
+            "introduced": 0,
+            "remaining": 3,
+            "repaired": 3,
+            "worst": {
+              "coverage_limit": "3.0",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "relief_hours": "3.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 4,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 5
+            },
+            "introduced": 0,
+            "remaining": 4,
+            "repaired": 2,
+            "worst": {
+              "coverage_limit": "4.0",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "9.0",
+              "relief_hours": "0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 4,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 5
+            },
+            "introduced": 0,
+            "remaining": 4,
+            "repaired": 2,
+            "worst": {
+              "coverage_limit": "4.0",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "8.5"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 4,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 5
+            },
+            "introduced": 0,
+            "remaining": 4,
+            "repaired": 2,
+            "worst": {
+              "coverage_limit": "3.5",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "5.0",
+              "relief_hours": "4.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 4,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 5
+            },
+            "introduced": 0,
+            "remaining": 4,
+            "repaired": 2,
+            "worst": {
+              "coverage_limit": "4.0",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "7.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 5,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 4
+            },
+            "introduced": 0,
+            "remaining": 5,
+            "repaired": 1,
+            "worst": {
+              "coverage_limit": "5.0",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "7.5"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 5,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 4
+            },
+            "introduced": 0,
+            "remaining": 5,
+            "repaired": 1,
+            "worst": {
+              "coverage_limit": "4.5",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "5.5",
+              "relief_hours": "3.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 5,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 4
+            },
+            "introduced": 0,
+            "remaining": 5,
+            "repaired": 1,
+            "worst": {
+              "coverage_limit": "4.5",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "5.0",
+              "relief_hours": "3.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 5,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 4
+            },
+            "introduced": 0,
+            "remaining": 5,
+            "repaired": 1,
+            "worst": {
+              "coverage_limit": "5.0",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "8.5",
+              "relief_hours": "0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 5,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 4
+            },
+            "introduced": 0,
+            "remaining": 5,
+            "repaired": 1,
+            "worst": {
+              "coverage_limit": "4.5",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "6.5"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 6,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 3
+            },
+            "introduced": 0,
+            "remaining": 6,
+            "repaired": 0,
+            "worst": {
+              "coverage_limit": "5.5",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "7.5",
+              "relief_hours": "0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 6,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 3
+            },
+            "introduced": 0,
+            "remaining": 6,
+            "repaired": 0,
+            "worst": {
+              "coverage_limit": "5.5",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "relief_hours": "0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 7,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 2
+            },
+            "introduced": 1,
+            "remaining": 6,
+            "repaired": 0,
+            "worst": {
+              "coverage_limit": "7.0",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "5.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 7,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 2
+            },
+            "introduced": 1,
+            "remaining": 6,
+            "repaired": 0,
+            "worst": {
+              "coverage_limit": "7.0",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "5.5"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 7,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 2
+            },
+            "introduced": 1,
+            "remaining": 6,
+            "repaired": 0,
+            "worst": {
+              "coverage_limit": "6.5",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "5.0",
+              "relief_hours": "0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 8,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 1
+            },
+            "introduced": 2,
+            "remaining": 6,
+            "repaired": 0,
+            "worst": {
+              "coverage_limit": "8.0",
+              "payroll_limit": "0"
+            }
+          },
+          {
+            "changes": {
+              "relief_hours": "4.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 9,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 0
+            },
+            "introduced": 3,
+            "remaining": 6,
+            "repaired": 0,
+            "worst": {
+              "coverage_limit": "3.0",
+              "payroll_limit": "100.00"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "5.5",
+              "relief_hours": "4.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 9,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 0
+            },
+            "introduced": 3,
+            "remaining": 6,
+            "repaired": 0,
+            "worst": {
+              "coverage_limit": "3.5",
+              "payroll_limit": "50.00"
+            }
+          },
+          {
+            "changes": {
+              "crew_hours": "9.0",
+              "relief_hours": "3.0"
+            },
+            "cost": null,
+            "counts": {
+              "FAIL": 9,
+              "INCOMPLETE": 0,
+              "INVALID": 0,
+              "PASS": 0
+            },
+            "introduced": 3,
+            "remaining": 6,
+            "repaired": 0,
+            "worst": {
+              "coverage_limit": "1.0",
+              "payroll_limit": "250.00"
+            }
+          }
+        ],
+        "rejected": 1,
+        "termination": "candidate_budget"
+      },
+      "replay": {
+        "actuals": {
+          "coverage_limit": "-1.0",
+          "payroll_limit": "750.00"
+        },
+        "assignments": {
+          "workload": "8.0"
+        },
+        "distance": "0.125",
+        "identifier": "fe343103dc2255330751ac147ae74a46c0807f17bfe6be91fb6adcb4a4c43fcf",
+        "point": [
+          3
+        ],
+        "strategy": "transition",
+        "violations": {
+          "coverage_limit": "1.0"
+        }
+      },
+      "replay_evaluations": 2,
+      "requirements": {
+        "coverage_limit": [
+          "coverage",
+          ">=",
+          0.0,
+          "hours"
+        ],
+        "payroll_limit": [
+          "payroll",
+          "<=",
+          1100.0,
+          "INR"
+        ]
+      },
+      "search": {
+        "attempts": 27,
+        "boundaries": [
+          {
+            "adjacent_ticks": true,
+            "failing": "8.0",
+            "passing": "7.0",
+            "requirement": "coverage_limit",
+            "variable": "workload"
+          }
+        ],
+        "counterexamples": 6,
+        "counts": {
+          "FAIL": 6,
+          "PASS": 3
+        },
+        "counts_all": {
+          "FAIL": 6,
+          "INCOMPLETE": 0,
+          "INVALID": 0,
+          "PASS": 3
+        },
+        "duplicates": 18,
+        "evaluated": 9,
+        "failed_tests": 6,
+        "infeasible": 0,
+        "interactions": 0,
+        "strategies": [
+          "baseline",
+          "boundary",
+          "single",
+          "transition",
+          "corner",
+          "grid",
+          "random"
+        ],
+        "termination": "evaluation_budget",
+        "violations": {
+          "coverage_limit": 6
+        },
+        "worst": {
+          "coverage_limit": "6.0"
+        }
+      },
+      "specification": {
+        "additional": null,
+        "candidates": 20,
+        "controls": [
+          {
+            "baseline": 6.0,
+            "direction": "both",
+            "domain": "continuous",
+            "lower": 5.0,
+            "policies": {},
+            "source": "plan",
+            "step": 0.5,
+            "unit": "hours",
+            "upper": 9.0,
+            "variable": "crew_hours"
+          },
+          {
+            "baseline": 1.0,
+            "direction": "both",
+            "domain": "integer",
+            "lower": 0.0,
+            "policies": {
+              "Extended": 3,
+              "Full": 4,
+              "None": 0,
+              "Standard": 1
+            },
+            "source": "plan",
+            "step": 1.0,
+            "unit": "hours",
+            "upper": 4.0,
+            "variable": "relief_hours"
+          }
+        ],
+        "cost": null,
+        "evaluations": 189,
+        "evidence": "hypothetical_search",
+        "identifier": "staffing",
+        "implementation": [
+          {
+            "operator": "<=",
+            "spec": {
+              "model": {
+                "expression": {
+                  "kind": "binary",
+                  "left": {
+                    "identifier": "crew_hours",
+                    "kind": "variable"
+                  },
+                  "operator": "+",
+                  "right": {
+                    "identifier": "relief_hours",
+                    "kind": "variable"
+                  }
+                },
+                "identifier": "staff_hours_model",
+                "output_metric": "staff_hours",
+                "version": "1"
+              },
+              "unit": "hours"
+            },
+            "threshold": 12.0
+          }
+        ],
+        "limitations": "No productivity response or implementation costs modelled.",
+        "ranking": "failures",
+        "requirement": null,
+        "stress": {
+          "algorithm": "bounded-v1",
+          "axes": [
+            {
+              "baseline": 7.0,
+              "direction": "both",
+              "domain": "integer",
+              "lower": 5.0,
+              "step": 1.0,
+              "unit": "hours",
+              "upper": 13.0,
+              "variable": "workload"
+            }
+          ],
+          "budget": {
+            "evaluations": 9,
+            "grid_levels": 9,
+            "iterations": 500,
+            "memory_points": 9,
+            "refinement_depth": 4,
+            "retain": 4,
+            "timeout_ms": 30000,
+            "variables": 1
+          },
+          "constraints": [],
+          "evidence": "user_provided",
+          "identifier": "workloads",
+          "plan_ref": "76a25d5e0e69bdbdf3c8373de671a8f7d5812e5bb21a6aa32c2224ed83c937c4",
+          "ranking": "distance",
+          "rationale": "Hypothetical workload range",
+          "scenario_ref": "2466fd6ff0779cb02ea99a8ae1c76faa0fcead2bdb765255281920eaecd4457a",
+          "seed": 43,
+          "selected_requirement": null
+        },
+        "version": "76a25d5e0e69bdbdf3c8373de671a8f7d5812e5bb21a6aa32c2224ed83c937c4"
+      }
+    }
+  },
+  "hypothetical": true
+}

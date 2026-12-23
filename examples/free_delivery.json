@@ -1,0 +1,171 @@
+{
+  "decision": {
+    "description": "Offer free delivery",
+    "context": "Hypothetical monthly projection in INR. Reference outputs are fixtures only.",
+    "variables": [
+      {
+        "identifier": "current_orders",
+        "description": "Current monthly orders",
+        "unit": "orders",
+        "value": 10000,
+        "evidence_status": "user_provided"
+      },
+      {
+        "identifier": "orders",
+        "description": "Expected monthly orders",
+        "unit": "orders",
+        "value": 14000,
+        "evidence_status": "user_provided"
+      },
+      {
+        "identifier": "aov",
+        "description": "Average order value",
+        "unit": "INR",
+        "value": 1000,
+        "evidence_status": "user_provided"
+      },
+      {
+        "identifier": "margin",
+        "description": "Contribution margin",
+        "unit": "fraction",
+        "value": 0.25,
+        "evidence_status": "user_provided"
+      },
+      {
+        "identifier": "delivery_cost",
+        "description": "Delivery cost per order",
+        "unit": "INR",
+        "value": 60,
+        "evidence_status": "user_provided"
+      },
+      {
+        "identifier": "existing_fee",
+        "description": "Existing delivery fee per order",
+        "unit": "INR",
+        "value": 60,
+        "evidence_status": "user_provided"
+      }
+    ],
+    "assumptions": [
+      {
+        "identifier": "volume",
+        "statement": "Projected order volume holds across scenarios",
+        "evidence_status": "unverified_assumption",
+        "human_approved": false
+      }
+    ],
+    "objectives": [
+      "Maintain monthly contribution"
+    ],
+    "requirements": [
+      "Meet contribution, delivery budget and warehouse limits in every scenario"
+    ]
+  },
+  "models": [
+    {
+      "identifier": "contribution_model",
+      "version": "1",
+      "output_metric": "contribution",
+      "expression": {
+        "kind": "binary",
+        "operator": "*",
+        "left": {
+          "kind": "variable",
+          "identifier": "orders"
+        },
+        "right": {
+          "kind": "binary",
+          "operator": "-",
+          "left": {
+            "kind": "binary",
+            "operator": "*",
+            "left": {
+              "kind": "variable",
+              "identifier": "aov"
+            },
+            "right": {
+              "kind": "variable",
+              "identifier": "margin"
+            }
+          },
+          "right": {
+            "kind": "variable",
+            "identifier": "delivery_cost"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "delivery_expenditure_model",
+      "version": "1",
+      "output_metric": "delivery_expenditure",
+      "expression": {
+        "kind": "binary",
+        "operator": "*",
+        "left": {
+          "kind": "variable",
+          "identifier": "orders"
+        },
+        "right": {
+          "kind": "variable",
+          "identifier": "delivery_cost"
+        }
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "identifier": "expected",
+      "overrides": {
+        "aov": 1000,
+        "delivery_cost": 60
+      },
+      "hypothetical_outputs": {
+        "contribution": 2660000
+      }
+    },
+    {
+      "identifier": "order_splitting",
+      "overrides": {
+        "aov": 850,
+        "delivery_cost": 60
+      },
+      "hypothetical_outputs": {
+        "contribution": 2135000
+      }
+    },
+    {
+      "identifier": "compound",
+      "overrides": {
+        "aov": 950,
+        "delivery_cost": 65
+      },
+      "hypothetical_outputs": {
+        "contribution": 2415000
+      }
+    }
+  ],
+  "tests": [
+    {
+      "identifier": "contribution_limit",
+      "target_metric": "contribution",
+      "operator": ">=",
+      "threshold": 2500000,
+      "scenario_scope": "all"
+    },
+    {
+      "identifier": "delivery_expenditure_limit",
+      "target_metric": "delivery_expenditure",
+      "operator": "<=",
+      "threshold": 1000000,
+      "scenario_scope": "all"
+    },
+    {
+      "identifier": "orders_limit",
+      "target_metric": "orders",
+      "operator": "<=",
+      "threshold": 15000,
+      "scenario_scope": "all"
+    }
+  ]
+}

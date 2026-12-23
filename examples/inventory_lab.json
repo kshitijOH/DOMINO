@@ -1,0 +1,36 @@
+{
+ "title":"Retail replenishment · hypothetical",
+ "classification":"hypothetical",
+ "alternatives":["Four cartons","Six cartons","Eight cartons","Ten cartons"],
+ "plan":{
+  "identifier":"retail_stock","origin":"user_provided",
+  "original":{"decision":"Choose a replenishment quantity for the next sales week.",
+   "context":"Hypothetical inventory exercise. Policy code equals cartons purchased.",
+   "facts":[
+    {"identifier":"policy_code","description":"Cartons ordered","unit":"ratio","value":4,"source":"Hypothetical purchasing policy"},
+    {"identifier":"pack","description":"Units per carton","unit":"units","value":10,"source":"Hypothetical case size"},
+    {"identifier":"demand","description":"Weekly sales requests","unit":"units","value":38,"source":"Hypothetical demand"},
+    {"identifier":"price","description":"Purchase price per carton","unit":"INR","value":500,"source":"Hypothetical quote"}
+   ]},
+  "objectives":["Cover weekly demand within the purchasing budget"],
+  "constraints":["Avoid stockouts","Spend at most INR 4000"],
+  "models":[
+   {"unit":"units","model":{"identifier":"coverage","version":"1","output_metric":"surplus","expression":{"kind":"binary","operator":"-","left":{"kind":"binary","operator":"*","left":{"kind":"variable","identifier":"policy_code"},"right":{"kind":"variable","identifier":"pack"}},"right":{"kind":"variable","identifier":"demand"}}}},
+   {"unit":"INR","model":{"identifier":"purchasing","version":"1","output_metric":"spend","expression":{"kind":"binary","operator":"*","left":{"kind":"variable","identifier":"policy_code"},"right":{"kind":"variable","identifier":"price"}}}}
+  ],
+  "assumptions":[{"identifier":"arrival","statement":"All cartons arrive before sales begin.","evidence_status":"unverified_assumption"}],
+  "bounds":[],"gaps":[],
+  "requirements":[
+   {"identifier":"stock","target_metric":"surplus","operator":">=","threshold":0,"unit":"units","statement":"Cover demand","scenario_scope":"all","origin":"user_provided","evidence_refs":["Hypothetical service goal"]},
+   {"identifier":"budget","target_metric":"spend","operator":"<=","threshold":4000,"unit":"INR","statement":"Respect purchasing cap","scenario_scope":"all","origin":"user_provided","evidence_refs":["Hypothetical purchasing cap"]}
+  ]},
+ "search":{"identifier":"retail_stress","rationale":"Hypothetical weekly demand and wholesale price stress",
+  "axes":[
+   {"variable":"demand","unit":"units","domain":"integer","direction":"both","lower":30,"baseline":38,"upper":90,"step":2},
+   {"variable":"price","unit":"INR","domain":"integer","direction":"both","lower":450,"baseline":500,"upper":550,"step":25}
+  ],"constraints":[],"seed":17,"ranking":"distance",
+  "budget":{"variables":2,"evaluations":96,"iterations":2000,"grid_levels":5,"refinement_depth":5,"retain":4,"timeout_ms":30000,"memory_points":96}},
+ "mutation":{"identifier":"replenish","controls":[{"variable":"policy_code","unit":"ratio","domain":"integer","direction":"increase","lower":4,"baseline":4,"upper":10,"step":2,"policies":{"Four":0,"Six":1,"Eight":2,"Ten":3}}],
+  "implementation":[],"cost":null,"limitations":"No lead time, carry-over, spoilage or demand response. Implementation cost unknown.",
+  "candidates":3,"evaluations":384,"ranking":"failures"}
+}

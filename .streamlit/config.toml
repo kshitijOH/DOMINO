@@ -1,0 +1,30 @@
+[server]
+address = "127.0.0.1"
+headless = true
+fileWatcherType = "none"
+maxUploadSize = 2
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#E57835"
+backgroundColor = "#22272B"
+secondaryBackgroundColor = "#171B1E"
+textColor = "#E9ECEF"
+font = "sans serif"
+borderColor = "#51595F"
+dataframeHeaderBackgroundColor = "#171B1E"
+dataframeHeaderTextColor = "#E9ECEF"
+blueBackgroundColor = "#343B40"
+blueTextColor = "#E9ECEF"
+blueColor = "#A8B0B6"
+linkColor = "#FFB477"
+baseRadius = "0.36rem"
+codeBackgroundColor = "#171B1E"
+codeTextColor = "#FFB477"
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"

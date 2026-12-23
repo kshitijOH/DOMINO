@@ -1,0 +1,341 @@
+{
+  "scenarios": [
+    {
+      "identifier": "demand_growth",
+      "description": "Incremental orders may strain dispatch.",
+      "category": "direct_consequence",
+      "trigger": "Delivery fee removed",
+      "horizon": "immediate",
+      "uncertainty": "Demand elasticity is unknown.",
+      "impact": "medium",
+      "objectives": [
+        "o0"
+      ],
+      "constraints": [
+        "c1",
+        "c2"
+      ],
+      "evidence_refs": [
+        "existing_fee",
+        "orders"
+      ],
+      "gaps": [
+        "demand_sensitivity"
+      ],
+      "events": [],
+      "feedback_limitations": [],
+      "links": [
+        {
+          "identifier": "demand_growth_0",
+          "cause": "decision",
+          "effect": "orders",
+          "direction": "increase",
+          "reasoning": "Removing the fee may bring back shoppers who abandoned checkout.",
+          "assumption_key": "conversion",
+          "assumption": "Some customers are deterred by the current fee."
+        }
+      ]
+    },
+    {
+      "identifier": "splitting",
+      "description": "Customers may split a planned basket across shipments.",
+      "category": "behavioral_adaptation",
+      "trigger": "No delivery charge per basket",
+      "horizon": "immediate",
+      "uncertainty": "Basket consolidation behavior is unknown.",
+      "impact": "high",
+      "objectives": [
+        "o0"
+      ],
+      "constraints": [
+        "c0",
+        "c1"
+      ],
+      "evidence_refs": [
+        "existing_fee",
+        "aov",
+        "delivery_cost"
+      ],
+      "gaps": [
+        "order_splitting",
+        "demand_sensitivity"
+      ],
+      "events": [
+        "delivery_burden"
+      ],
+      "feedback_limitations": [],
+      "links": [
+        {
+          "identifier": "splitting_0",
+          "cause": "decision",
+          "effect": "order_splitting",
+          "direction": "increase",
+          "reasoning": "Customers lose an incentive to consolidate purchases.",
+          "assumption_key": "checkout",
+          "assumption": "There is no minimum basket."
+        },
+        {
+          "identifier": "splitting_1",
+          "cause": "order_splitting",
+          "effect": "aov",
+          "direction": "decrease",
+          "reasoning": "A fixed shopping list may be divided across more checkouts.",
+          "assumption_key": "basket",
+          "assumption": "Customers split the same planned spend."
+        },
+        {
+          "identifier": "splitting_2",
+          "cause": "aov",
+          "effect": "delivery_burden",
+          "direction": "increase",
+          "reasoning": "Smaller baskets spread delivery costs over less revenue.",
+          "assumption_key": "shipping",
+          "assumption": "Each checkout needs a separate delivery."
+        },
+        {
+          "identifier": "splitting_3",
+          "cause": "delivery_burden",
+          "effect": "contribution",
+          "direction": "decrease",
+          "reasoning": "Shipping could consume more of the contribution from the same purchases.",
+          "assumption_key": "cost_recovery",
+          "assumption": "The seller absorbs delivery costs."
+        }
+      ]
+    },
+    {
+      "identifier": "smaller_baskets",
+      "description": "Customers may skip add-on products.",
+      "category": "direct_consequence",
+      "trigger": "Free shipping on small purchases",
+      "horizon": "immediate",
+      "uncertainty": "The add-on product mix is unknown.",
+      "impact": "medium",
+      "objectives": [
+        "o0"
+      ],
+      "constraints": [
+        "c0"
+      ],
+      "evidence_refs": [
+        "aov",
+        "existing_fee"
+      ],
+      "gaps": [
+        "margin_variability"
+      ],
+      "events": [],
+      "feedback_limitations": [],
+      "links": [
+        {
+          "identifier": "smaller_baskets_0",
+          "cause": "decision",
+          "effect": "aov",
+          "direction": "decrease",
+          "reasoning": "Shoppers may no longer add products to justify paying a fee.",
+          "assumption_key": "upsell",
+          "assumption": "Some add-ons are motivated by delivery fees."
+        }
+      ]
+    },
+    {
+      "identifier": "warehouse_pressure",
+      "description": "A warehouse bottleneck may delay dispatch.",
+      "category": "boundary_condition",
+      "trigger": "More simultaneous orders",
+      "horizon": "immediate",
+      "uncertainty": "Peak throughput is unknown.",
+      "impact": "high",
+      "objectives": [
+        "o0"
+      ],
+      "constraints": [
+        "c2",
+        "c0"
+      ],
+      "evidence_refs": [
+        "orders",
+        "orders_limit"
+      ],
+      "gaps": [
+        "demand_sensitivity"
+      ],
+      "events": [],
+      "feedback_limitations": [],
+      "links": [
+        {
+          "identifier": "warehouse_pressure_0",
+          "cause": "decision",
+          "effect": "orders",
+          "direction": "increase",
+          "reasoning": "Removing the fee may bring back shoppers who abandoned checkout.",
+          "assumption_key": "conversion",
+          "assumption": "Some customers are deterred by the current fee."
+        },
+        {
+          "identifier": "warehouse_pressure_1",
+          "cause": "orders",
+          "effect": "capacity_utilisation",
+          "direction": "increase",
+          "reasoning": "More packages compete for fixed picking capacity.",
+          "assumption_key": "staffing",
+          "assumption": "Picking capacity does not expand immediately."
+        }
+      ]
+    },
+    {
+      "identifier": "delivery_spend",
+      "description": "More shipments may exceed the delivery budget.",
+      "category": "indirect_consequence",
+      "trigger": "More parcels after the fee waiver",
+      "horizon": "immediate",
+      "uncertainty": "Carrier discounts are unknown.",
+      "impact": "high",
+      "objectives": [
+        "o0"
+      ],
+      "constraints": [
+        "c1",
+        "c0"
+      ],
+      "evidence_refs": [
+        "orders",
+        "delivery_cost"
+      ],
+      "gaps": [
+        "delivery_variability"
+      ],
+      "events": [],
+      "feedback_limitations": [],
+      "links": [
+        {
+          "identifier": "delivery_spend_0",
+          "cause": "decision",
+          "effect": "orders",
+          "direction": "increase",
+          "reasoning": "Removing the fee may bring back shoppers who abandoned checkout.",
+          "assumption_key": "conversion",
+          "assumption": "Some customers are deterred by the current fee."
+        },
+        {
+          "identifier": "delivery_spend_1",
+          "cause": "orders",
+          "effect": "delivery_expenditure",
+          "direction": "increase",
+          "reasoning": "Additional dispatches incur carrier charges.",
+          "assumption_key": "dispatch",
+          "assumption": "Incremental orders require additional parcels."
+        }
+      ]
+    },
+    {
+      "identifier": "habit_shift",
+      "description": "Recurring small top-up orders could displace planned baskets.",
+      "category": "delayed_consequence",
+      "trigger": "Customers learn that delivery stays free",
+      "horizon": "long_term",
+      "uncertainty": "Habit formation may be temporary.",
+      "impact": "medium",
+      "objectives": [
+        "o0"
+      ],
+      "constraints": [
+        "c0",
+        "c1"
+      ],
+      "evidence_refs": [
+        "existing_fee",
+        "aov"
+      ],
+      "gaps": [
+        "order_splitting"
+      ],
+      "events": [],
+      "feedback_limitations": [
+        "Repeated small purchases might reinforce the habit. No loop is propagated."
+      ],
+      "links": [
+        {
+          "identifier": "habit_shift_0",
+          "cause": "decision",
+          "effect": "order_splitting",
+          "direction": "increase",
+          "reasoning": "Repeated exposure could normalize frequent checkouts.",
+          "assumption_key": "persistence",
+          "assumption": "The offer persists across purchase cycles.",
+          "delay": "long_term"
+        },
+        {
+          "identifier": "habit_shift_1",
+          "cause": "order_splitting",
+          "effect": "aov",
+          "direction": "decrease",
+          "reasoning": "More top-ups could replace consolidated baskets.",
+          "assumption_key": "substitution",
+          "assumption": "Small orders replace planned baskets."
+        }
+      ]
+    },
+    {
+      "identifier": "carrier_surcharge",
+      "description": "The seller may bear more cost on each shipment.",
+      "category": "external_disruption",
+      "trigger": "Carrier imposes peak surcharges",
+      "horizon": "immediate",
+      "uncertainty": "Carrier pricing changes are unknown.",
+      "impact": "high",
+      "objectives": [
+        "o0"
+      ],
+      "constraints": [
+        "c1",
+        "c0"
+      ],
+      "evidence_refs": [
+        "delivery_cost"
+      ],
+      "gaps": [
+        "delivery_variability"
+      ],
+      "events": [],
+      "feedback_limitations": [],
+      "links": [
+        {
+          "identifier": "carrier_surcharge_0",
+          "cause": "decision",
+          "effect": "delivery_cost",
+          "direction": "increase",
+          "reasoning": "Free delivery may expose the seller to a carrier surcharge during a peak.",
+          "assumption_key": "carrier",
+          "assumption": "The carrier can reprice peak deliveries."
+        },
+        {
+          "identifier": "carrier_surcharge_1",
+          "cause": "delivery_cost",
+          "effect": "delivery_expenditure",
+          "direction": "increase",
+          "reasoning": "Surcharges raise the cost of the same dispatches.",
+          "assumption_key": "dispatch_volume",
+          "assumption": "Dispatch volume does not fall."
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "left": "splitting",
+      "right": "demand_growth",
+      "reasoning": "Smaller baskets and newly converted customers may compete for the same dispatch slots."
+    },
+    {
+      "left": "warehouse_pressure",
+      "right": "delivery_spend",
+      "reasoning": "A shared surge could stress picking capacity and the shipping budget together."
+    },
+    {
+      "left": "carrier_surcharge",
+      "right": "delivery_spend",
+      "reasoning": "A carrier surcharge could coincide with a surge in shipments."
+    }
+  ]
+}

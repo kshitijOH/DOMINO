@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 590">
+<style>
+@media(prefers-reduced-motion:no-preference){
+.strike,.follow {transform-origin:0 0;animation:tip .72s ease-out both}
+.follow {animation-delay:.39s;animation-name:fall}
+@keyframes fall {from{transform:rotate(0)}to{transform:rotate(4deg)}}
+@keyframes tip {from{transform:rotate(0)}to{transform:rotate(8deg)}}}
+</style>
+<defs>
+<linearGradient id="ti" x2=".8" y2="1">
+<stop stop-color="#f3f3ef"/><stop offset=".25" stop-color="#a8b0b6"/><stop offset=".6" stop-color="#616a70"/><stop offset="1" stop-color="#353c41"/></linearGradient>
+<linearGradient id="cu" x2=".65" y2="1">
+<stop stop-color="#ffe1bf"/><stop offset=".12" stop-color="#ffb477"/><stop offset=".46" stop-color="#dc7535"/><stop offset=".86" stop-color="#9a421e"/><stop offset="1" stop-color="#703119"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".09" stop-color="#171b1e" stop-opacity=".65"/><stop offset=".88" stop-color="#171b1e" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/></linearGradient>
+<linearGradient id="pit" x2=".1" y2="1"><stop stop-color="#111416"/><stop offset="1" stop-color="#303337"/></linearGradient>
+<radialGradient id="shade"><stop stop-color="#111416"/><stop offset="1" stop-color="#111416" stop-opacity="0"/></radialGradient>
+<pattern id="grain" width="6" height="7" patternUnits="userSpaceOnUse">
+<path d="M0 0h6M0 3h6" stroke="#fff" stroke-opacity=".09"/><path d="M0 4h6" stroke="#171b1e" stroke-opacity=".11"/></pattern>
+<pattern id="grid" width="86" height="86" patternUnits="userSpaceOnUse"><path d="M0 86V0h86" fill="none" stroke="#a8b0b6" stroke-opacity=".35" stroke-width="1.4"/></pattern>
+<radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="floor"><ellipse cx="380" cy="401" rx="380" ry="196" fill="url(#fade)"/></mask>
+<g id="pip"><circle r="14" cy="2" fill="white" opacity=".45"/><circle r="14" fill="url(#pit)"/></g>
+<g id="tile">
+<path d="M-166 -364q0 -8 7 -11l36 -15 158 33q9 2 9 10v319q0 8 -7 11L-1 0Z" fill="currentColor"/>
+<path d="M-1 -341 44 -354V-26q0 7 -8 10L-1 0Z" fill="url(#rim)"/>
+<path d="m-162 -373 40 -17 159 33 -39 17z" fill="#fff" opacity=".46"/>
+<g transform="skewY(12)">
+<rect x="-168" y="-340" width="168" height="340" rx="10" stroke="white" stroke-opacity=".46" stroke-width="2"/>
+<rect x="-168" y="-340" width="168" height="340" rx="10" fill="url(#grain)"/>
+<path d="M-155 -168h142" stroke="#fff" stroke-opacity=".3" stroke-width="3"/><path d="M-155 -171h142" stroke="#171b1e" stroke-opacity=".8" stroke-width="4"/>
+<use xlink:href="#pip" x="-84" y="-255"/><use xlink:href="#pip" x="-128" y="-129"/><use xlink:href="#pip" x="-40" y="-41"/>
+</g></g></defs>
+<g mask="url(#floor)"><path transform="matrix(1 .23 -1 .44 380 405)" d="M-600 -600H600V600H-600Z" fill="url(#grid)"/>
+<path d="M2 564 741 240" stroke="#e57835" stroke-width="2" stroke-dasharray="8 7"/></g>
+<ellipse cx="366" cy="383" rx="380" ry="90" fill="url(#shade)" transform="rotate(-18 366 383)"/>
+<g fill="url(#ti)" color="#51595f">
+<use xlink:href="#tile" transform="translate(694 270) scale(.42)"/>
+<use xlink:href="#tile" transform="translate(640 299) scale(.5)"/>
+<use xlink:href="#tile" transform="translate(571 333) scale(.6)"/>
+<use xlink:href="#tile" transform="translate(485 374) scale(.71)"/>
+<g transform="translate(377 425) scale(.84) rotate(4)"><use class="follow" xlink:href="#tile"/></g>
+</g>
+<ellipse cx="189" cy="472" rx="190" ry="56" fill="url(#shade)"/>
+<g transform="translate(224 495)"><g transform="rotate(10)"><use xlink:href="#tile" fill="url(#cu)" color="#ad5225" class="strike"/></g></g>
+</svg>

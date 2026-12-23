@@ -1,10 +1,14 @@
 # DOMINO
 
+**v1.0.0 · Local application release.** Run `app.py` on localhost. The public showcase uses precomputed data. Authenticated cloud hosting is deferred.
+
 **Generative Adversarial Decision Testing** · [Explore the interactive showcase](https://kshitijoh.github.io/domino-demo/) · [Evaluation](docs/evaluation.md) · [Architecture](docs/architecture.md)
 
 DOMINO is a local decision intelligence laboratory. Give it a business decision, measurable requirements and plausible ranges for uncertain inputs. It searches for concrete conditions where the decision fails, then compares alternative policies under the **same conditions**.
 
 The [live showcase](https://kshitijoh.github.io/domino-demo/) runs entirely in the browser on precomputed hypothetical evidence. Run the Python application locally to create your own decisions.
+
+Read the [user and engineering guide](docs/field_guide.md), [eight-phase changelog](CHANGELOG.md) and [evaluation report](docs/evaluation.md).
 
 ## What makes the approach useful?
 
@@ -39,7 +43,7 @@ All three hypothetical decisions passed their baseline tests. Each failed under 
 
 At equal evaluation counts, mixed search found 271 delivery failures versus 210 for one-variable-at-a-time sensitivity. In inventory, isolated sensitivity found more failures (25 versus 19 at 35 evaluations). These are sample counts. They do not estimate failure probabilities or prove a globally optimal policy. The subsidy experiment holds demand assignments fixed and cannot predict customer response.
 
-See the [methodology and benchmarks](docs/evaluation.md) and [machine-readable results](docs/evaluation.json). The original evaluation records the suite size at measurement time. This source snapshot passed **797 automated tests**, including the **92 laboratory checks**.
+See the [methodology and benchmarks](docs/evaluation.md) and [machine-readable results](docs/evaluation.json). The public source snapshot at `f7330e7` passed **797 automated tests** and the **92 laboratory checks**. The separate private staging checkout passed 825 tests, including the hosted adapter and recovery fixtures.
 
 ## Quick start
 
@@ -85,4 +89,4 @@ The core workflow separates proposed hypotheses from numerical execution. [Archi
 - Use hypothetical or non-sensitive data. The interactive application is for supervised local use. Local reviewer names are unauthenticated and SQLite files are unencrypted. Do not expose the Streamlit server publicly.
 - Gemini is optional. Live discovery requires privately configured GEMINI_API_KEY and GEMINI_MODEL environment variables and may incur provider charges. Review submitted content and provider settings first. Never commit keys.
 - Generated formulas need semantic review. Qualitative relationships do not authorize numerical propagation. The latest natural-language interpretation contract has offline coverage and remains unverified against the live provider.
-- Hosted account isolation and cloud deployment are outside this snapshot. Only the [six-file static package](docs/public_demo.md) is intended for public web hosting.
+- Hosted account isolation remains under private evaluation. Public interactive deployment is blocked. Only the [six-file static package](docs/public_demo.md) is intended for public web hosting.

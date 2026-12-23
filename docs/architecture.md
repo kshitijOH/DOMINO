@@ -987,3 +987,13 @@ words, comparison direction and explicit INR rates. The check is conservative.
 Synonyms, complex sentences and unusual units can require manual entry.
 A lexical match cannot certify that a number represents the intended metric.
 No suggestion grants approval or modifies the original objective.
+
+## Phase 8 · Release boundaries
+
+The [three-domain comparison](evaluation.md) uses the same mathematical and review engines as the laboratory. The [public site](public_demo.md) reads a packaged synthetic observation set. Its JavaScript never opens a workspace or asks the model provider for a response. The public repository and the interactive private candidate have separate source scopes.
+
+The staging candidate places identity checks and admission before mounting a private snapshot. A server-side login binds the provider session to an authenticated reviewer and recovery generation. PostgreSQL policies and a restricted gateway scope stored records to the account. A short admission lease and expected revision fence writes. A signature binds the project, owner, workspace, revision and generation to the bytes. Authentication of an old snapshot alone cannot establish current authority.
+
+Controlled recovery depends on the operator locking a durable local authority before a restore and draining all workers. Old generations move both review and selection cutoffs forward. No automatic database rollback detection is claimed. Independent replicas, stale hosts and replacement of the authority from an old backup fall outside this design. Public service requires independent admission, recovery and identity verification across restarts. Hosted uploads and live provider calls remain disabled.
+
+See the [user guide](field_guide.md) and [limitations](evaluation.md) for supported use.

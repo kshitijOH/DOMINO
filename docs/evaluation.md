@@ -1,6 +1,6 @@
 # DOMINO v1.0 evaluation and release readiness
 
-**Decision — suitable for a supervised local demonstration with hypothetical inputs. Block public interactive deployment.** This study evaluates the Phase 7 implementation at `9df74f62eba8478ca80fcf36c84e938dc419022d`. No release tag, deployment or production certification is implied.
+**Decision — suitable for a supervised local demonstration with hypothetical inputs. Block public interactive deployment.** This study evaluates the Phase 7 implementation at `9df74f62eba8478ca80fcf36c84e938dc419022d`. The later v1.0.0 release covers local use only. This study does not certify a hosted service.
 
 ## Portfolio summary
 
@@ -172,3 +172,29 @@ The original measurements above remain a separate series. The repeat used the sa
 | archive | 168.20 [167.37–168.87] | 24.25 [24.00–24.70] | 30.19 [29.82–30.79] |
 | reopen | 184.10 [182.88–189.59] | 20.04 [19.84–20.26] | 12.06 [11.66–12.07] |
 | replay | 4.86 [4.73–4.96] | 2.85 [2.82–2.93] | 3.13 [3.11–3.46] |
+
+## Interpreting later checkpoints
+
+The counts above identify the study revision. The published source snapshot at `f7330e7` subsequently passed 797 tests. The separate private recovery milestone passed 825 offline tests. These suites overlap. Simulated provider and storage responses verify application behavior under specified inputs. They do not establish live model reliability, live database policy enforcement or operational resilience. The public showcase only presents precomputed observations. The [user guide](field_guide.md) explains how to reproduce experiments in the local laboratory.
+
+## Independent tutoring exercise
+
+This additional hypothetical browser exercise used the private staging UI with an offline account and RPC double. The local mathematical and persistence engines ran without a provider request. The browser created the inputs, built the calculation, recorded an unapproved qualitative scenario, reviewed the 15 numerical run inputs individually, ran a search, requested replay, compared alternatives and displayed both report formats. Width checks covered the guide and history at 390 × 844, and history at 1440 × 990. They do not establish complete mobile compatibility.
+
+Balance in hours equals available tutor time minus classes minus support. At 100, 60 and 30 hours, the balance is 10 hours against a minimum of zero. The control spans 90–110 by 5. Classes span 50–80 by 2 and support spans 20–50 by 2. The 96 observations included 60 passes, 36 failures, no invalid or incomplete results and eight verified interactions. Local pass-to-fail brackets were 70 to 72 class hours and 40 to 42 support hours, holding the other demand at baseline.
+
+| Tutor hours | Repaired | Remaining original failures | New failures |
+|---:|---:|---:|---:|
+| 90 | 0 | 36 | 36 |
+| 95 | 0 | 36 | 22 |
+| 105 | 10 | 26 | 0 |
+| 110 | 25 | 11 | 0 |
+
+A separate offline check compared each alternative outcome against direct subtraction. The paired run consumed 480 evaluations including the original. There is no payroll model or evidence that extra hours can be staffed. No option was adopted. The exercise is separate from the three-domain benchmark and its immutable JSON artifact.
+
+
+## Release scope
+
+The local checkout passed 825 automated tests and 92 laboratory checks. The public source snapshot passed 797 tests and 92 laboratory checks. The suites overlap. The public documentation update changes no executable files.
+
+Private live checks confirmed two distinct sign-ins, gateway access, logout rejection, concurrent session exclusion and selected ownership checks. Policy inspection confirmed owner-based row security. The live browser exercise stopped before completing the independent decision. End-to-end cloud persistence and replay, quota ceilings, natural expiry and managed restore behavior remain unverified. Public application hosting is deferred. The tutoring results above came from the offline exercise.
